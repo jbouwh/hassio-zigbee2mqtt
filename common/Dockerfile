@@ -4,7 +4,7 @@ FROM $BUILD_FROM as base
 ENV LANG C.UTF-8
 ARG BUILD_VERSION
 
-RUN apk add --no-cache socat tini nodejs eudev && \
+RUN apk add --no-cache socat tini 'nodejs>=24.22.1' eudev && \
     # Validation to confirm that curl is installed in the base image.
     curl --version || (echo "curl missing" && exit 1)
 
@@ -31,7 +31,7 @@ RUN apk add --no-cache --virtual .buildtools npm make gcc g++ linux-headers udev
     echo "Installed Zigbee2MQTT @ version $(cat /app/dist/.hash)" && \
     cd /app && \
     npm install -g $(jq -r '.packageManager' package.json) && \
-    pnpm install --frozen-lockfile --no-optional --unsafe-perm && \
+    pnpm install --frozen-lockfile --unsafe-perm && \
     pnpm run build && \
     rm -rf node_modules && \
     pnpm install --frozen-lockfile --no-optional --unsafe-perm --prod && \
